@@ -80,12 +80,39 @@ while ($row = $stmt->fetch()) {
             }
         }
     }
+    // Xử lý HTTP Security Headers & SSL
+    elseif ($row['scan_type'] == 'HEADERS_SSL' && isset($data['vulnerabilities']) && is_array($data['vulnerabilities'])) {
+        foreach ($data['vulnerabilities'] as $v) {
+            $sev_en = mb_strtolower($v['severity'] ?? 'trung bình', 'UTF-8');
+            $sev_vi = 'Trung bình'; $badge = 'bg-warning text-dark';
+
+            if (strpos($sev_en, 'critical') !== false || strpos($sev_en, 'nghiêm trọng') !== false) {
+                $sev_critical++; $sev_vi = 'Nghiêm trọng'; $badge = 'bg-danger';
+            } elseif (strpos($sev_en, 'high') !== false || strpos($sev_en, 'cao') !== false) {
+                $sev_high++; $sev_vi = 'Cao'; $badge = 'bg-danger';
+            } elseif (strpos($sev_en, 'medium') !== false || strpos($sev_en, 'trung bình') !== false) {
+                $sev_medium++; $sev_vi = 'Trung bình'; $badge = 'bg-warning text-dark';
+            } else {
+                $sev_low++; $sev_vi = 'Thấp'; $badge = 'bg-info text-dark';
+            }
+
+            $table_data[] = [
+                'name' => $v['type'] ?? 'HTTP Header / SSL',
+                'owasp' => $v['owasp'] ?? 'A05:2021',
+                'target' => $row['target'],
+                'line' => 'Header/SSL',
+                'severity' => $sev_vi,
+                'badge' => $badge,
+                'type' => 'SSL/Header',
+                'date' => $row['scan_date']
+            ];
+        }
+    }
 }
 
 // Tổng số lỗ hổng thực tế (Khớp với biểu đồ)
 $total_vulnerabilities = $sev_critical + $sev_high + $sev_medium + $sev_low;
 $resolved_scans = $safe_scans; // Tạm tính số lần quét an toàn là số đã khắc phục
-
 require 'layout.php'; 
 ?>
 
@@ -241,7 +268,9 @@ require 'layout.php';
         </div>
     </div>
 </div>
-
+        </div>
+    </div>
+</div>
 <!-- Chart.js -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
