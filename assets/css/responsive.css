@@ -1,0 +1,296 @@
+/* assets/css/responsive.css — Tối ưu hóa giao diện đa thiết bị (Desktop / Tablet / Mobile) */
+
+html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+body.sidebar-open {
+    overflow: hidden;
+}
+
+/* Sidebar cơ bản: hỗ trợ cuộn dọc khi màn hình thấp (mobile xoay ngang) */
+.sidebar {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s ease;
+}
+
+.sidebar .logo {
+    justify-content: space-between;
+}
+
+.sidebar .logo-brand {
+    display: flex;
+    align-items: center;
+}
+
+.sidebar-close-btn {
+    display: none;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #e5e7eb;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-close-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+.sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(2px);
+    z-index: 1045;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.sidebar-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Nút mở menu trên mobile/tablet */
+.mobile-nav-group {
+    display: none;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar-toggle-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    color: #111827;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.sidebar-toggle-btn:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.mobile-brand-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #111827;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mobile-brand-title i {
+    color: #3b82f6;
+    font-size: 1.15rem;
+}
+
+/* Dropdown thông báo chống tràn mép màn hình nhỏ */
+.notif-dropdown {
+    width: min(320px, calc(100vw - 24px));
+}
+
+/* Bảng cuộn mượt trên màn hình cảm ứng */
+.table-responsive {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Khung mã nguồn an toàn (tách thanh nút Copy để không bao giờ che dòng code đầu) */
+.code-block-shell {
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #111827;
+    border: 1px solid #1f2937;
+}
+
+.code-block-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    background-color: #1f2937;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    color: #cbd5e1;
+}
+
+.code-block-shell pre {
+    margin: 0;
+    padding: 12px 14px;
+    background-color: #111827;
+    color: #f8fafc;
+    font-size: 0.84rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    white-space: pre;
+}
+
+/* Các tiện ích kích thước linh hoạt cho các trang con */
+.scan-tabs .btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: normal;
+    line-height: 1.3;
+}
+
+.report-search-group {
+    width: 260px;
+    max-width: 100%;
+}
+
+.sast-search-input {
+    width: 100%;
+    max-width: 260px;
+}
+
+.target-cell {
+    max-width: 300px;
+}
+
+.dashboard-vuln-cell {
+    min-width: 220px;
+}
+
+.dashboard-target-cell {
+    max-width: 170px;
+}
+
+/* ======================== TABLET & MOBILE (< 992px) ======================== */
+@media (max-width: 991.98px) {
+    .sidebar {
+        transform: translateX(-100%);
+        box-shadow: none;
+    }
+
+    .sidebar.is-open {
+        transform: translateX(0);
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .sidebar-close-btn {
+        display: inline-flex;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        padding: 14px 18px 28px !important;
+    }
+
+    .topbar {
+        justify-content: space-between !important;
+        margin-bottom: 20px !important;
+        position: sticky;
+        top: 0;
+        z-index: 1020;
+        background: rgba(244, 246, 249, 0.94);
+        backdrop-filter: blur(8px);
+        margin-left: -18px;
+        margin-right: -18px;
+        padding: 10px 18px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .mobile-nav-group {
+        display: inline-flex;
+    }
+}
+
+/* ======================== MOBILE (< 576px) ======================== */
+@media (max-width: 575.98px) {
+    .main-content {
+        padding: 10px 12px 24px !important;
+    }
+
+    .topbar {
+        margin-left: -12px;
+        margin-right: -12px;
+        padding: 8px 12px;
+        margin-bottom: 16px !important;
+    }
+
+    h2.fw-bold,
+    .main-content h2 {
+        font-size: 1.4rem;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .stat-value {
+        font-size: 1.5rem;
+        margin: 6px 0;
+    }
+
+    .stat-label {
+        font-size: 0.82rem;
+    }
+
+    .icon-box {
+        width: 36px;
+        height: 36px;
+        font-size: 1.05rem;
+    }
+
+    .admin-btn {
+        padding: 4px 8px 4px 4px !important;
+    }
+
+    .admin-btn .admin-avatar {
+        width: 34px !important;
+        height: 34px !important;
+        margin-right: 4px !important;
+    }
+
+    .report-search-group,
+    .sast-search-input {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .target-cell {
+        max-width: 155px;
+    }
+
+    .dashboard-vuln-cell {
+        min-width: 170px;
+    }
+
+    .dashboard-target-cell {
+        max-width: 130px;
+    }
+
+    .code-block-shell pre {
+        font-size: 0.78rem;
+        padding: 10px 12px;
+    }
+
+    /* Tránh iOS Safari tự phóng to khi focus input có font < 16px */
+    .main-content input.form-control:not(.form-control-sm),
+    .main-content select.form-select:not(.form-select-sm),
+    .main-content textarea.form-control {
+        font-size: 16px;
+    }
+}
