@@ -1,0 +1,605 @@
+{
+  "generated_at": "2026-12-14T23:31:47",
+  "vulnerable_eval": [
+    {
+      "id": "SC01",
+      "file": "01_php_sqli_weakhash.php",
+      "language": "PHP",
+      "ok": true,
+      "model": "openai/gpt-oss-120b",
+      "time_ms": 3286.0,
+      "l1_count": 3,
+      "ai_count": 3,
+      "severity": {
+        "Critical": 1,
+        "High": 1,
+        "Medium": 1,
+        "Low": 0
+      },
+      "with_explain": 3,
+      "with_fixed_code": 3,
+      "sample_findings": [
+        {
+          "line": 12,
+          "type": "Hardcoded Credentials",
+          "owasp": "A07:2021",
+          "severity": "High",
+          "explain": "Mật khẩu cơ sở dữ liệu được ghi cứng trong mã nguồn, khiến kẻ tấn công có thể lấy được thông tin kết nối nếu mã bị rò rỉ hoặc truy cập trái phép. Nên lưu trữ trong biến môi trường hoặc file cấu hình bảo mật ngoài mã nguồ",
+          "has_fixed_code": true
+        },
+        {
+          "line": 17,
+          "type": "Weak Password Hashing",
+          "owasp": "A02:2021",
+          "severity": "Medium",
+          "explain": "Sử dụng hàm md5() để băm mật khẩu không có salt, dễ bị tấn công brute‑force và rainbow table. Nên dùng thuật toán băm mạnh như password_hash() với bcrypt/argon2.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 21,
+          "type": "SQL Injection",
+          "owasp": "A03:2021",
+          "severity": "Critical",
+          "explain": "Câu lệnh SQL được xây dựng bằng cách nối trực tiếp dữ liệu người dùng, cho phép kẻ tấn công chèn mã SQL độc hại. Cần dùng prepared statements với bind parameters để tách dữ liệu khỏi câu lệnh.",
+          "has_fixed_code": true
+        }
+      ]
+    },
+    {
+      "id": "SC02",
+      "file": "02_php_cmdi.php",
+      "language": "PHP",
+      "ok": true,
+      "model": "openai/gpt-oss-120b",
+      "time_ms": 1861.1,
+      "l1_count": 2,
+      "ai_count": 2,
+      "severity": {
+        "Critical": 2,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0
+      },
+      "with_explain": 2,
+      "with_fixed_code": 2,
+      "sample_findings": [
+        {
+          "line": 15,
+          "type": "Command Injection",
+          "owasp": "A03:2021",
+          "severity": "Critical",
+          "explain": "Dữ liệu từ tham số GET 'host' được nối thẳng vào lệnh shell mà không có bất kỳ kiểm tra hoặc lọc nào. Kẻ tấn công có thể chèn các ký tự đặc biệt (ví dụ: `; rm -rf /`) để thực thi lệnh tùy ý trên hệ thống, dẫn tới rủi ro ",
+          "has_fixed_code": true
+        },
+        {
+          "line": 23,
+          "type": "Code Injection",
+          "owasp": "A03:2021",
+          "severity": "Critical",
+          "explain": "Tham số POST 'formula' được truyền trực tiếp vào hàm eval() mà không có bất kỳ kiểm tra nào. Kẻ tấn công có thể đưa vào chuỗi PHP bất kỳ (ví dụ: `phpinfo();`) và thực thi mã trên server, cho phép chiếm đoạt hệ thống.",
+          "has_fixed_code": true
+        }
+      ]
+    },
+    {
+      "id": "SC03",
+      "file": "03_php_lfi_ssrf.php",
+      "language": "PHP",
+      "ok": true,
+      "model": "openai/gpt-oss-120b",
+      "time_ms": 2057.9,
+      "l1_count": 2,
+      "ai_count": 2,
+      "severity": {
+        "Critical": 0,
+        "High": 2,
+        "Medium": 0,
+        "Low": 0
+      },
+      "with_explain": 2,
+      "with_fixed_code": 2,
+      "sample_findings": [
+        {
+          "line": 15,
+          "type": "Local File Inclusion",
+          "owasp": "A01:2021",
+          "severity": "High",
+          "explain": "Hàm include() nhận đường dẫn từ tham số GET 'page' mà không có kiểm tra whitelist hoặc lọc ký tự. Kẻ tấn công có thể truyền '../../etc/passwd' hoặc các file nội bộ để đọc nội dung, dẫn đến LFI/Path Traversal.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 22,
+          "type": "Server-Side Request Forgery",
+          "owasp": "A10:2021",
+          "severity": "High",
+          "explain": "file_get_contents() được gọi với URL do người dùng cung cấp. Không có whitelist, validation hay giới hạn giao thức, cho phép kẻ tấn công yêu cầu nội bộ (http://127.0.0.1) hoặc dịch vụ nội bộ, gây SSRF.",
+          "has_fixed_code": true
+        }
+      ]
+    },
+    {
+      "id": "SC04",
+      "file": "04_php_xss_object_inj.php",
+      "language": "PHP",
+      "ok": true,
+      "model": "openai/gpt-oss-120b",
+      "time_ms": 1337.6,
+      "l1_count": 2,
+      "ai_count": 2,
+      "severity": {
+        "Critical": 0,
+        "High": 2,
+        "Medium": 0,
+        "Low": 0
+      },
+      "with_explain": 2,
+      "with_fixed_code": 2,
+      "sample_findings": [
+        {
+          "line": 15,
+          "type": "Reflected XSS",
+          "owasp": "A03:2021",
+          "severity": "High",
+          "explain": "Dữ liệu đầu vào từ tham số GET 'q' được chèn trực tiếp vào HTML mà không được mã hoá, cho phép kẻ tấn công chèn script và thực thi trong trình duyệt của nạn nhân.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 22,
+          "type": "PHP Object Injection",
+          "owasp": "A08:2021",
+          "severity": "High",
+          "explain": "Hàm unserialize() được gọi trên dữ liệu cookie 'user_prefs' do người dùng cung cấp mà không có bất kỳ kiểm tra hay whitelist nào, cho phép kẻ tấn công tạo chuỗi serialized chứa đối tượng độc hại và thực thi mã thông qua ",
+          "has_fixed_code": true
+        }
+      ]
+    },
+    {
+      "id": "SC05",
+      "file": "05_js_dom_xss_sqli_cors.js",
+      "language": "JavaScript",
+      "ok": true,
+      "model": "openai/gpt-oss-120b",
+      "time_ms": 2262.2,
+      "l1_count": 6,
+      "ai_count": 6,
+      "severity": {
+        "Critical": 2,
+        "High": 2,
+        "Medium": 2,
+        "Low": 0
+      },
+      "with_explain": 6,
+      "with_fixed_code": 6,
+      "sample_findings": [
+        {
+          "line": 11,
+          "type": "SQL Injection",
+          "owasp": "A03:2021",
+          "severity": "Critical",
+          "explain": "Dữ liệu email được chèn trực tiếp vào câu lệnh SQL bằng template literal mà không có bất kỳ biện pháp lọc hoặc tham số hoá nào, cho phép kẻ tấn công đưa vào các ký tự đặc biệt để thay đổi câu lệnh (e.g., ' OR 1=1 --).",
+          "has_fixed_code": true
+        },
+        {
+          "line": 14,
+          "type": "CORS Misconfiguration",
+          "owasp": "A05:2021",
+          "severity": "Medium",
+          "explain": "Header Access-Control-Allow-Origin được đặt thành '*', cho phép bất kỳ nguồn nào truy cập tài nguyên, tạo rủi ro lộ thông tin và tấn công CSRF.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 21,
+          "type": "Command Injection",
+          "owasp": "A03:2021",
+          "severity": "Critical",
+          "explain": "Tham số host được nối trực tiếp vào chuỗi lệnh shell `nslookup`, cho phép kẻ tấn công chèn các lệnh bổ sung (e.g., `; rm -rf /`).",
+          "has_fixed_code": true
+        },
+        {
+          "line": 29,
+          "type": "DOM XSS",
+          "owasp": "A03:2021",
+          "severity": "High",
+          "explain": "Giá trị userComment được gán trực tiếp vào innerHTML mà không được mã hoá, cho phép chèn script độc hại vào DOM.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 34,
+          "type": "Code Injection (eval)",
+          "owasp": "A03:2021",
+          "severity": "High",
+          "explain": "Hàm evaluateWidgetRule thực thi chuỗi ruleExpression bằng eval, cho phép thực thi mã JavaScript tùy ý từ người dùng.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 39,
+          "type": "Open Redirect",
+          "owasp": "A01:2021",
+          "severity": "Medium",
+          "explain": "URL chuyển hướng được lấy trực tiếp từ query parameter `next` mà không kiểm tra, cho phép kẻ tấn công chuyển người dùng tới site độc hại.",
+          "has_fixed_code": true
+        }
+      ]
+    },
+    {
+      "id": "SC06",
+      "file": "06_python_cmdi_sqli_pickle.py",
+      "language": "Python",
+      "ok": true,
+      "model": "openai/gpt-oss-120b",
+      "time_ms": 1775.1,
+      "l1_count": 6,
+      "ai_count": 6,
+      "severity": {
+        "Critical": 4,
+        "High": 1,
+        "Medium": 1,
+        "Low": 0
+      },
+      "with_explain": 6,
+      "with_fixed_code": 6,
+      "sample_findings": [
+        {
+          "line": 13,
+          "type": "Debug Misconfiguration",
+          "owasp": "A05:2021",
+          "severity": "Medium",
+          "explain": "Biến DEBUG được bật trong môi trường production, làm lộ thông tin nội bộ và dễ bị tấn công khi lỗi xảy ra.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 18,
+          "type": "OS Command Injection",
+          "owasp": "A03:2021",
+          "severity": "Critical",
+          "explain": "Hàm ping_host_os_system nối trực tiếp chuỗi đầu vào vào lệnh hệ thống, cho phép kẻ tấn công chèn lệnh phụ.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 23,
+          "type": "Command Injection via subprocess",
+          "owasp": "A03:2021",
+          "severity": "Critical",
+          "explain": "subprocess.check_output được gọi với shell=True và f-string, cho phép thực thi lệnh tùy ý từ người dùng.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 28,
+          "type": "SQL Injection",
+          "owasp": "A03:2021",
+          "severity": "Critical",
+          "explain": "Câu truy vấn SQL được xây dựng bằng f-string, cho phép chèn SQL độc hại qua biến username.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 35,
+          "type": "Insecure Deserialization (pickle)",
+          "owasp": "A08:2021",
+          "severity": "Critical",
+          "explain": "pickle.loads() giải tuần tự dữ liệu không tin cậy, có thể thực thi mã độc khi dữ liệu bị thao túng.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 40,
+          "type": "Insecure Deserialization (YAML)",
+          "owasp": "A08:2021",
+          "severity": "High",
+          "explain": "yaml.load() mà không chỉ định SafeLoader cho phép tải các đối tượng Python nguy hiểm, dẫn tới RCE.",
+          "has_fixed_code": true
+        }
+      ]
+    },
+    {
+      "id": "SC07",
+      "file": "07_java_sqli_cmdi_xxe.java",
+      "language": "Java",
+      "ok": true,
+      "model": "openai/gpt-oss-120b",
+      "time_ms": 3060.3,
+      "l1_count": 6,
+      "ai_count": 5,
+      "severity": {
+        "Critical": 2,
+        "High": 2,
+        "Medium": 1,
+        "Low": 0
+      },
+      "with_explain": 5,
+      "with_fixed_code": 5,
+      "sample_findings": [
+        {
+          "line": 19,
+          "type": "Command Injection",
+          "owasp": "A03:2021",
+          "severity": "Critical",
+          "explain": "Phương thức runSystemTool truyền trực tiếp chuỗi userArg vào Runtime.exec mà không kiểm tra hoặc lọc. Kẻ tấn công có thể chèn các ký tự đặc biệt (&&, |, ;, `) để thực thi lệnh hệ thống trái phép, dẫn tới rủi ro toàn bộ h",
+          "has_fixed_code": true
+        },
+        {
+          "line": 23,
+          "type": "SQL Injection",
+          "owasp": "A03:2021",
+          "severity": "Critical",
+          "explain": "Phương thức findOrderByCode ghép trực tiếp giá trị orderCode vào câu lệnh SQL. Khi orderCode chứa ký tự ' hoặc các câu lệnh phụ, kẻ tấn công có thể thay đổi truy vấn, truy cập hoặc sửa đổi dữ liệu.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 30,
+          "type": "XML External Entity (XXE)",
+          "owasp": "A05:2021",
+          "severity": "High",
+          "explain": "DocumentBuilderFactory được tạo mà không tắt tính năng xử lý DTD/ENTITY. Khi phân tích XML độc hại, parser có thể tải tài nguyên nội bộ hoặc thực thi các entity, dẫn tới rò rỉ dữ liệu hoặc SSRF.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 35,
+          "type": "Weak Cryptography (MD5)",
+          "owasp": "A02:2021",
+          "severity": "Medium",
+          "explain": "MD5 đã bị phá vỡ và không đủ độ bền để lưu trữ mật khẩu. Tấn công brute‑force hoặc collision có thể khôi phục mật khẩu.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 41,
+          "type": "Weak Cryptography (AES/ECB)",
+          "owasp": "A02:2021",
+          "severity": "High",
+          "explain": "Chế độ AES/ECB không ngẫu nhiên hoá khối, cho phép lộ mẫu dữ liệu và tấn công phân tích khối. Cần dùng chế độ CBC/GCM với IV ngẫu nhiên.",
+          "has_fixed_code": true
+        }
+      ]
+    },
+    {
+      "id": "SC08",
+      "file": "08_html_xss_low_hardening.html",
+      "language": "HTML",
+      "ok": true,
+      "model": "openai/gpt-oss-20b",
+      "time_ms": 1051.6,
+      "l1_count": 3,
+      "ai_count": 3,
+      "severity": {
+        "Critical": 0,
+        "High": 1,
+        "Medium": 0,
+        "Low": 2
+      },
+      "with_explain": 3,
+      "with_fixed_code": 3,
+      "sample_findings": [
+        {
+          "line": 7,
+          "type": "Mixed Content",
+          "owasp": "A02:2021",
+          "severity": "Low",
+          "explain": "Script được tải qua HTTP, dẫn tới khả năng bị chặn hoặc thay đổi bởi MITM.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 13,
+          "type": "Reverse Tabnabbing",
+          "owasp": "A05:2021",
+          "severity": "Low",
+          "explain": "Link mở trong tab mới không có rel=\"noopener noreferrer\", cho phép trang đích điều khiển cửa sổ cha.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 16,
+          "type": "Cross-Site Scripting",
+          "owasp": "A03:2021",
+          "severity": "High",
+          "explain": "Sử dụng document.write() với dữ liệu location.search, cho phép kẻ tấn công chèn mã JavaScript qua URL.",
+          "has_fixed_code": true
+        }
+      ]
+    },
+    {
+      "id": "SC09",
+      "file": "09_config_secrets_debug.env",
+      "language": "Environment (.env)",
+      "ok": true,
+      "model": "openai/gpt-oss-20b",
+      "time_ms": 1216.3,
+      "l1_count": 4,
+      "ai_count": 4,
+      "severity": {
+        "Critical": 2,
+        "High": 1,
+        "Medium": 1,
+        "Low": 0
+      },
+      "with_explain": 4,
+      "with_fixed_code": 4,
+      "sample_findings": [
+        {
+          "line": 10,
+          "type": "Hardcoded Database Password",
+          "owasp": "A07:2021",
+          "severity": "High",
+          "explain": "Mật khẩu cơ sở dữ liệu được gán trực tiếp trong file .env, dẫn tới rò rỉ khi file được commit hoặc chia sẻ. Điều này cho phép kẻ tấn công truy cập dữ liệu nếu có quyền đọc file.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 13,
+          "type": "Hardcoded AWS Access Key ID",
+          "owasp": "A02:2021",
+          "severity": "Critical",
+          "explain": "Key ID được lưu trữ trong file, có thể bị lộ khi file được chia sẻ. Key ID, mặc dù không chứa secret, vẫn cho phép xác thực và truy cập tài nguyên AWS nếu kèm secret. Việc lưu trữ trong file làm tăng rủi ro rò rỉ.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 16,
+          "type": "Hardcoded Groq API Key",
+          "owasp": "A02:2021",
+          "severity": "Critical",
+          "explain": "API Key được lưu trữ trong file, có thể bị lộ khi file được chia sẻ. Key này cho phép truy cập dịch vụ Groq, dẫn tới chi phí không kiểm soát và rò rỉ dữ liệu.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 7,
+          "type": "Debug Mode Enabled",
+          "owasp": "A05:2021",
+          "severity": "Medium",
+          "explain": "Chế độ debug bật trong môi trường production tiết lộ thông tin chi tiết lỗi, stack trace và cấu hình, giúp kẻ tấn công thu thập dữ liệu quan trọng.",
+          "has_fixed_code": true
+        }
+      ]
+    },
+    {
+      "id": "SC10",
+      "file": "10_cpp_buffer_overflow_rand.c",
+      "language": "C",
+      "ok": true,
+      "model": "openai/gpt-oss-20b",
+      "time_ms": 1949.5,
+      "l1_count": 3,
+      "ai_count": 3,
+      "severity": {
+        "Critical": 2,
+        "High": 0,
+        "Medium": 0,
+        "Low": 1
+      },
+      "with_explain": 3,
+      "with_fixed_code": 3,
+      "sample_findings": [
+        {
+          "line": 13,
+          "type": "Buffer Overflow",
+          "owasp": "A06:2021",
+          "severity": "Critical",
+          "explain": "Sử dụng strcpy mà không kiểm tra độ dài nguồn dẫn tới ghi đè bộ nhớ, có thể làm thay đổi dữ liệu hoặc thực thi mã độc.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 21,
+          "type": "Command Injection",
+          "owasp": "A03:2021",
+          "severity": "Critical",
+          "explain": "Gọi system() với chuỗi được xây dựng từ dữ liệu người dùng, cho phép thực thi lệnh bất hợp pháp.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 26,
+          "type": "Weak Randomness",
+          "owasp": "A02:2021",
+          "severity": "Low",
+          "explain": "rand() không đủ ngẫu nhiên cho token bảo mật, dễ bị dự đoán.",
+          "has_fixed_code": true
+        }
+      ]
+    },
+    {
+      "id": "SC11",
+      "file": "11_python_ssrf_tls_crypto.py",
+      "language": "Python",
+      "ok": true,
+      "model": "openai/gpt-oss-20b",
+      "time_ms": 1652.5,
+      "l1_count": 6,
+      "ai_count": 6,
+      "severity": {
+        "Critical": 2,
+        "High": 2,
+        "Medium": 2,
+        "Low": 0
+      },
+      "with_explain": 6,
+      "with_fixed_code": 6,
+      "sample_findings": [
+        {
+          "line": 7,
+          "type": "Hardcoded Secret",
+          "owasp": "A07:2021",
+          "severity": "High",
+          "explain": "Khóa bí mật được gán trực tiếp trong mã nguồn, dễ bị rò rỉ khi mã được truy cập hoặc chia sẻ. Điều này làm mất tính bảo mật của ứng dụng và có thể cho phép kẻ tấn công truy cập vào các dịch vụ bảo vệ bằng secret này.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 11,
+          "type": "Server‑Side Request Forgery (SSRF)",
+          "owasp": "A10:2021",
+          "severity": "Critical",
+          "explain": "Hàm fetch_remote_avatar gửi yêu cầu HTTP tới URL do người dùng cung cấp mà không kiểm tra tính hợp lệ. Điều này cho phép kẻ tấn công thực hiện SSRF, truy cập nội bộ hoặc gửi dữ liệu tới các dịch vụ không mong muốn.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 16,
+          "type": "Insecure TLS Configuration",
+          "owasp": "A02:2021",
+          "severity": "High",
+          "explain": "Requests được gọi với verify=False, tắt kiểm tra chứng chỉ SSL/TLS. Điều này cho phép kẻ tấn công thực hiện MITM, lộ dữ liệu nhạy cảm.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 22,
+          "type": "Weak Cryptography (MD5)",
+          "owasp": "A02:2021",
+          "severity": "Medium",
+          "explain": "Sử dụng MD5 để hash token, thuật toán này dễ bị tấn công collision và brute‑force. Nên dùng SHA‑256 hoặc HMAC.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 28,
+          "type": "Path Traversal",
+          "owasp": "A01:2021",
+          "severity": "Critical",
+          "explain": "Mở file dựa trên tên file người dùng mà không kiểm tra, cho phép truy cập bất kỳ file trong hệ thống. Điều này có thể dẫn tới rò rỉ dữ liệu nhạy cảm.",
+          "has_fixed_code": true
+        },
+        {
+          "line": 33,
+          "type": "XML External Entity (XXE)",
+          "owasp": "A05:2021",
+          "severity": "Medium",
+          "explain": "Sử dụng xml.etree.ElementTree mặc định cho phép tải các thực thể XML từ bên ngoài, dẫn tới XXE và tấn công Billion Laughs.",
+          "has_fixed_code": true
+        }
+      ]
+    }
+  ],
+  "fixed_residual_verification": [
+    {
+      "id": "SC07",
+      "file": "07_java_sqli_cmdi_xxe.java",
+      "l1_residual_count": 1,
+      "ok": true,
+      "model": "openai/gpt-oss-120b",
+      "time_ms": 924.6,
+      "is_still_vulnerable": false,
+      "verdict": "false_positive_mitigated",
+      "reason_vi": "Đã bật các tính năng bảo mật XML (disallow-doctype-decl, disable external entities, XIncludeAware=false, expandEntityReferences=false) nên XXE bị ngăn hoàn toàn, cảnh báo là false positive."
+    },
+    {
+      "id": "SC11",
+      "file": "11_python_ssrf_tls_crypto.py",
+      "l1_residual_count": 1,
+      "ok": true,
+      "model": "openai/gpt-oss-20b",
+      "time_ms": 916.1,
+      "is_still_vulnerable": false,
+      "verdict": "false_positive_mitigated",
+      "reason_vi": "Đã giới hạn URL chỉ tới domain trong ALLOWED_AVATAR_HOSTS và kiểm tra hostname, nên không còn khả năng SSRF."
+    }
+  ],
+  "summary": {
+    "ai_calls": 11,
+    "ai_success": 11,
+    "ai_total_vulns": 42,
+    "ai_severity": {
+      "Critical": 17,
+      "High": 14,
+      "Medium": 8,
+      "Low": 3
+    },
+    "explain_rate_pct": 100.0,
+    "fixed_code_rate_pct": 100.0,
+    "total_time_ms": 21510.1,
+    "avg_time_per_file_ms": 1955.5,
+    "vulns_before_l1": 43,
+    "residual_after_l1": 2,
+    "residual_after_l2_ai_verify": 0,
+    "fix_success_rate_l1_pct": 95.35,
+    "fix_success_rate_l1_plus_l2_pct": 100.0
+  }
+}

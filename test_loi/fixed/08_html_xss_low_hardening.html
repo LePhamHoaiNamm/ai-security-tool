@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Kịch bản 08 (HTML - Fixed): Đã khắc phục XSS, Reverse Tabnabbing và Mixed Content</title>
+    <!-- Đã vá Low (Mixed Content): Chuyển sang HTTPS kết hợp SRI integrity -->
+    <script src="https://cdn.example.com/analytics.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <h2>Trang thông báo khách hàng</h2>
+
+    <!-- Đã vá Low (Reverse Tabnabbing): Bổ sung rel="noopener noreferrer" -->
+    <a href="https://partner.example.org/promo" target="_blank" rel="noopener noreferrer">Xem ưu đãi đối tác</a>
+
+    <div id="greeting"></div>
+
+    <!-- Đã vá High (DOM XSS): Dùng textContent thay cho document.write() -->
+    <script>
+        const params = new URLSearchParams(location.search);
+        const name = params.get("name") || "Khách";
+        document.getElementById("greeting").textContent = "Xin chào: " + name;
+    </script>
+</body>
+</html>

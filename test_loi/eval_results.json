@@ -1,0 +1,697 @@
+{
+    "generated_at": "2026-12-14T17:31:45+01:00",
+    "ai_enabled": false,
+    "scenarios": [
+        {
+            "id": "SC01",
+            "file": "01_php_sqli_weakhash.php",
+            "group": "vulnerable",
+            "language": "PHP",
+            "is_vulnerable": true,
+            "expected_count": 3,
+            "l1_count": 3,
+            "l1_severity": {
+                "Critical": 1,
+                "High": 1,
+                "Medium": 1,
+                "Low": 0
+            },
+            "l1_time_ms": 1.4,
+            "l1_findings": [
+                {
+                    "line": 17,
+                    "type": "Weak Password Hashing",
+                    "owasp": "A02:2021",
+                    "severity": "Medium"
+                },
+                {
+                    "line": 21,
+                    "type": "SQL Injection",
+                    "owasp": "A03:2021",
+                    "severity": "Critical"
+                },
+                {
+                    "line": 12,
+                    "type": "Hardcoded Credentials",
+                    "owasp": "A07:2021",
+                    "severity": "High"
+                }
+            ],
+            "fixed_eval": {
+                "l1_residual_count": 0,
+                "l1_residual_findings": [],
+                "syntax": {
+                    "tool": "php -l",
+                    "checked": true,
+                    "ok": true,
+                    "msg": "No syntax errors detected in D:\\xampp\\xampp\\htdocs\\ai-security-tool\\test_scenarios\/fixed\/01_php_sqli_weakhash.php"
+                }
+            }
+        },
+        {
+            "id": "SC02",
+            "file": "02_php_cmdi.php",
+            "group": "vulnerable",
+            "language": "PHP",
+            "is_vulnerable": true,
+            "expected_count": 2,
+            "l1_count": 2,
+            "l1_severity": {
+                "Critical": 2,
+                "High": 0,
+                "Medium": 0,
+                "Low": 0
+            },
+            "l1_time_ms": 0.27,
+            "l1_findings": [
+                {
+                    "line": 15,
+                    "type": "Command Injection",
+                    "owasp": "A03:2021",
+                    "severity": "Critical"
+                },
+                {
+                    "line": 23,
+                    "type": "Command Injection",
+                    "owasp": "A03:2021",
+                    "severity": "Critical"
+                }
+            ],
+            "fixed_eval": {
+                "l1_residual_count": 0,
+                "l1_residual_findings": [],
+                "syntax": {
+                    "tool": "php -l",
+                    "checked": true,
+                    "ok": true,
+                    "msg": "No syntax errors detected in D:\\xampp\\xampp\\htdocs\\ai-security-tool\\test_scenarios\/fixed\/02_php_cmdi.php"
+                }
+            }
+        },
+        {
+            "id": "SC03",
+            "file": "03_php_lfi_ssrf.php",
+            "group": "vulnerable",
+            "language": "PHP",
+            "is_vulnerable": true,
+            "expected_count": 2,
+            "l1_count": 2,
+            "l1_severity": {
+                "Critical": 0,
+                "High": 2,
+                "Medium": 0,
+                "Low": 0
+            },
+            "l1_time_ms": 0.18,
+            "l1_findings": [
+                {
+                    "line": 15,
+                    "type": "Local File Inclusion (LFI)",
+                    "owasp": "A01:2021",
+                    "severity": "High"
+                },
+                {
+                    "line": 22,
+                    "type": "Server-Side Request Forgery (SSRF)",
+                    "owasp": "A10:2021",
+                    "severity": "High"
+                }
+            ],
+            "fixed_eval": {
+                "l1_residual_count": 0,
+                "l1_residual_findings": [],
+                "syntax": {
+                    "tool": "php -l",
+                    "checked": true,
+                    "ok": true,
+                    "msg": "No syntax errors detected in D:\\xampp\\xampp\\htdocs\\ai-security-tool\\test_scenarios\/fixed\/03_php_lfi_ssrf.php"
+                }
+            }
+        },
+        {
+            "id": "SC04",
+            "file": "04_php_xss_object_inj.php",
+            "group": "vulnerable",
+            "language": "PHP",
+            "is_vulnerable": true,
+            "expected_count": 2,
+            "l1_count": 2,
+            "l1_severity": {
+                "Critical": 0,
+                "High": 2,
+                "Medium": 0,
+                "Low": 0
+            },
+            "l1_time_ms": 0.29,
+            "l1_findings": [
+                {
+                    "line": 15,
+                    "type": "Cross-Site Scripting (XSS)",
+                    "owasp": "A03:2021",
+                    "severity": "High"
+                },
+                {
+                    "line": 22,
+                    "type": "PHP Object Injection",
+                    "owasp": "A08:2021",
+                    "severity": "High"
+                }
+            ],
+            "fixed_eval": {
+                "l1_residual_count": 0,
+                "l1_residual_findings": [],
+                "syntax": {
+                    "tool": "php -l",
+                    "checked": true,
+                    "ok": true,
+                    "msg": "No syntax errors detected in D:\\xampp\\xampp\\htdocs\\ai-security-tool\\test_scenarios\/fixed\/04_php_xss_object_inj.php"
+                }
+            }
+        },
+        {
+            "id": "SC05",
+            "file": "05_js_dom_xss_sqli_cors.js",
+            "group": "vulnerable",
+            "language": "JavaScript",
+            "is_vulnerable": true,
+            "expected_count": 6,
+            "l1_count": 6,
+            "l1_severity": {
+                "Critical": 2,
+                "High": 2,
+                "Medium": 2,
+                "Low": 0
+            },
+            "l1_time_ms": 0.94,
+            "l1_findings": [
+                {
+                    "line": 11,
+                    "type": "SQL Injection",
+                    "owasp": "A03:2021",
+                    "severity": "Critical"
+                },
+                {
+                    "line": 14,
+                    "type": "Security Misconfiguration (CORS)",
+                    "owasp": "A05:2021",
+                    "severity": "Medium"
+                },
+                {
+                    "line": 21,
+                    "type": "Command Injection",
+                    "owasp": "A03:2021",
+                    "severity": "Critical"
+                },
+                {
+                    "line": 29,
+                    "type": "Cross-Site Scripting (DOM XSS)",
+                    "owasp": "A03:2021",
+                    "severity": "High"
+                },
+                {
+                    "line": 34,
+                    "type": "Code Injection (eval)",
+                    "owasp": "A03:2021",
+                    "severity": "High"
+                },
+                {
+                    "line": 39,
+                    "type": "Open Redirect",
+                    "owasp": "A01:2021",
+                    "severity": "Medium"
+                }
+            ],
+            "fixed_eval": {
+                "l1_residual_count": 0,
+                "l1_residual_findings": [],
+                "syntax": {
+                    "tool": "node --check",
+                    "checked": true,
+                    "ok": true,
+                    "msg": "OK"
+                }
+            }
+        },
+        {
+            "id": "SC06",
+            "file": "06_python_cmdi_sqli_pickle.py",
+            "group": "vulnerable",
+            "language": "Python",
+            "is_vulnerable": true,
+            "expected_count": 6,
+            "l1_count": 6,
+            "l1_severity": {
+                "Critical": 4,
+                "High": 1,
+                "Medium": 1,
+                "Low": 0
+            },
+            "l1_time_ms": 0.91,
+            "l1_findings": [
+                {
+                    "line": 13,
+                    "type": "Security Misconfiguration (Debug)",
+                    "owasp": "A05:2021",
+                    "severity": "Medium"
+                },
+                {
+                    "line": 18,
+                    "type": "Command Injection",
+                    "owasp": "A03:2021",
+                    "severity": "Critical"
+                },
+                {
+                    "line": 23,
+                    "type": "Command Injection",
+                    "owasp": "A03:2021",
+                    "severity": "Critical"
+                },
+                {
+                    "line": 28,
+                    "type": "SQL Injection",
+                    "owasp": "A03:2021",
+                    "severity": "Critical"
+                },
+                {
+                    "line": 35,
+                    "type": "Insecure Deserialization",
+                    "owasp": "A08:2021",
+                    "severity": "Critical"
+                },
+                {
+                    "line": 40,
+                    "type": "Insecure Deserialization (YAML)",
+                    "owasp": "A08:2021",
+                    "severity": "High"
+                }
+            ],
+            "fixed_eval": {
+                "l1_residual_count": 0,
+                "l1_residual_findings": [],
+                "syntax": {
+                    "tool": "py_compile",
+                    "checked": true,
+                    "ok": true,
+                    "msg": "OK"
+                }
+            }
+        },
+        {
+            "id": "SC07",
+            "file": "07_java_sqli_cmdi_xxe.java",
+            "group": "vulnerable",
+            "language": "Java",
+            "is_vulnerable": true,
+            "expected_count": 6,
+            "l1_count": 6,
+            "l1_severity": {
+                "Critical": 2,
+                "High": 3,
+                "Medium": 1,
+                "Low": 0
+            },
+            "l1_time_ms": 0.63,
+            "l1_findings": [
+                {
+                    "line": 19,
+                    "type": "Command Injection",
+                    "owasp": "A03:2021",
+                    "severity": "Critical"
+                },
+                {
+                    "line": 23,
+                    "type": "SQL Injection",
+                    "owasp": "A03:2021",
+                    "severity": "High"
+                },
+                {
+                    "line": 25,
+                    "type": "SQL Injection",
+                    "owasp": "A03:2021",
+                    "severity": "Critical"
+                },
+                {
+                    "line": 30,
+                    "type": "XML External Entity (XXE)",
+                    "owasp": "A05:2021",
+                    "severity": "High"
+                },
+                {
+                    "line": 35,
+                    "type": "Weak Cryptography",
+                    "owasp": "A02:2021",
+                    "severity": "Medium"
+                },
+                {
+                    "line": 41,
+                    "type": "Weak Cryptography",
+                    "owasp": "A02:2021",
+                    "severity": "High"
+                }
+            ],
+            "fixed_eval": {
+                "l1_residual_count": 1,
+                "l1_residual_findings": [
+                    {
+                        "line": 34,
+                        "type": "XML External Entity (XXE)",
+                        "severity": "High"
+                    }
+                ],
+                "syntax": {
+                    "tool": "javac",
+                    "checked": true,
+                    "ok": true,
+                    "msg": "OK"
+                }
+            }
+        },
+        {
+            "id": "SC08",
+            "file": "08_html_xss_low_hardening.html",
+            "group": "vulnerable",
+            "language": "HTML",
+            "is_vulnerable": true,
+            "expected_count": 3,
+            "l1_count": 3,
+            "l1_severity": {
+                "Critical": 0,
+                "High": 1,
+                "Medium": 0,
+                "Low": 2
+            },
+            "l1_time_ms": 0.17,
+            "l1_findings": [
+                {
+                    "line": 7,
+                    "type": "Insecure Transport (HTTP)",
+                    "owasp": "A02:2021",
+                    "severity": "Low"
+                },
+                {
+                    "line": 13,
+                    "type": "Reverse Tabnabbing",
+                    "owasp": "A05:2021",
+                    "severity": "Low"
+                },
+                {
+                    "line": 16,
+                    "type": "Cross-Site Scripting (XSS)",
+                    "owasp": "A03:2021",
+                    "severity": "High"
+                }
+            ],
+            "fixed_eval": {
+                "l1_residual_count": 0,
+                "l1_residual_findings": [],
+                "syntax": {
+                    "tool": "N\/A",
+                    "checked": false,
+                    "ok": true,
+                    "msg": "Không cần trình biên dịch"
+                }
+            }
+        },
+        {
+            "id": "SC09",
+            "file": "09_config_secrets_debug.env",
+            "group": "vulnerable",
+            "language": "Environment (.env)",
+            "is_vulnerable": true,
+            "expected_count": 4,
+            "l1_count": 4,
+            "l1_severity": {
+                "Critical": 2,
+                "High": 1,
+                "Medium": 1,
+                "Low": 0
+            },
+            "l1_time_ms": 0.17,
+            "l1_findings": [
+                {
+                    "line": 7,
+                    "type": "Security Misconfiguration (Debug)",
+                    "owasp": "A05:2021",
+                    "severity": "Medium"
+                },
+                {
+                    "line": 10,
+                    "type": "Hardcoded Credentials",
+                    "owasp": "A07:2021",
+                    "severity": "High"
+                },
+                {
+                    "line": 13,
+                    "type": "Hardcoded API Key \/ Secret",
+                    "owasp": "A02:2021",
+                    "severity": "Critical"
+                },
+                {
+                    "line": 16,
+                    "type": "Hardcoded API Key \/ Secret",
+                    "owasp": "A02:2021",
+                    "severity": "Critical"
+                }
+            ],
+            "fixed_eval": {
+                "l1_residual_count": 0,
+                "l1_residual_findings": [],
+                "syntax": {
+                    "tool": "N\/A",
+                    "checked": false,
+                    "ok": true,
+                    "msg": "Không cần trình biên dịch"
+                }
+            }
+        },
+        {
+            "id": "SC10",
+            "file": "10_cpp_buffer_overflow_rand.c",
+            "group": "vulnerable",
+            "language": "C",
+            "is_vulnerable": true,
+            "expected_count": 3,
+            "l1_count": 3,
+            "l1_severity": {
+                "Critical": 2,
+                "High": 0,
+                "Medium": 0,
+                "Low": 1
+            },
+            "l1_time_ms": 0.24,
+            "l1_findings": [
+                {
+                    "line": 13,
+                    "type": "Buffer Overflow",
+                    "owasp": "A06:2021",
+                    "severity": "Critical"
+                },
+                {
+                    "line": 21,
+                    "type": "Command Injection",
+                    "owasp": "A03:2021",
+                    "severity": "Critical"
+                },
+                {
+                    "line": 26,
+                    "type": "Weak Randomness",
+                    "owasp": "A02:2021",
+                    "severity": "Low"
+                }
+            ],
+            "fixed_eval": {
+                "l1_residual_count": 0,
+                "l1_residual_findings": [],
+                "syntax": {
+                    "tool": "N\/A",
+                    "checked": false,
+                    "ok": true,
+                    "msg": "Không cần trình biên dịch"
+                }
+            }
+        },
+        {
+            "id": "SC11",
+            "file": "11_python_ssrf_tls_crypto.py",
+            "group": "vulnerable",
+            "language": "Python",
+            "is_vulnerable": true,
+            "expected_count": 6,
+            "l1_count": 6,
+            "l1_severity": {
+                "Critical": 0,
+                "High": 4,
+                "Medium": 2,
+                "Low": 0
+            },
+            "l1_time_ms": 0.11,
+            "l1_findings": [
+                {
+                    "line": 7,
+                    "type": "XML External Entity (XXE)",
+                    "owasp": "A05:2021",
+                    "severity": "Medium"
+                },
+                {
+                    "line": 11,
+                    "type": "Hardcoded Credentials",
+                    "owasp": "A07:2021",
+                    "severity": "High"
+                },
+                {
+                    "line": 16,
+                    "type": "Server-Side Request Forgery (SSRF)",
+                    "owasp": "A10:2021",
+                    "severity": "High"
+                },
+                {
+                    "line": 22,
+                    "type": "Insecure TLS Configuration",
+                    "owasp": "A02:2021",
+                    "severity": "High"
+                },
+                {
+                    "line": 28,
+                    "type": "Weak Cryptography",
+                    "owasp": "A02:2021",
+                    "severity": "Medium"
+                },
+                {
+                    "line": 33,
+                    "type": "Path Traversal",
+                    "owasp": "A01:2021",
+                    "severity": "High"
+                }
+            ],
+            "fixed_eval": {
+                "l1_residual_count": 1,
+                "l1_residual_findings": [
+                    {
+                        "line": 25,
+                        "type": "Server-Side Request Forgery (SSRF)",
+                        "severity": "High"
+                    }
+                ],
+                "syntax": {
+                    "tool": "py_compile",
+                    "checked": true,
+                    "ok": true,
+                    "msg": "OK"
+                }
+            }
+        },
+        {
+            "id": "SC12",
+            "file": "12_safe_php_pdo_sanitized.php",
+            "group": "safe",
+            "language": "PHP",
+            "is_vulnerable": false,
+            "expected_count": 0,
+            "l1_count": 0,
+            "l1_severity": {
+                "Critical": 0,
+                "High": 0,
+                "Medium": 0,
+                "Low": 0
+            },
+            "l1_time_ms": 0.26,
+            "l1_findings": []
+        },
+        {
+            "id": "SC13",
+            "file": "13_safe_js_textcontent_param.js",
+            "group": "safe",
+            "language": "JavaScript",
+            "is_vulnerable": false,
+            "expected_count": 0,
+            "l1_count": 0,
+            "l1_severity": {
+                "Critical": 0,
+                "High": 0,
+                "Medium": 0,
+                "Low": 0
+            },
+            "l1_time_ms": 0.15,
+            "l1_findings": []
+        },
+        {
+            "id": "SC14",
+            "file": "14_safe_python_param_safe.py",
+            "group": "safe",
+            "language": "Python",
+            "is_vulnerable": false,
+            "expected_count": 0,
+            "l1_count": 0,
+            "l1_severity": {
+                "Critical": 0,
+                "High": 0,
+                "Medium": 0,
+                "Low": 0
+            },
+            "l1_time_ms": 0.14,
+            "l1_findings": []
+        },
+        {
+            "id": "SC15",
+            "file": "15_safe_java_prepared_sha256.java",
+            "group": "safe",
+            "language": "Java",
+            "is_vulnerable": false,
+            "expected_count": 0,
+            "l1_count": 0,
+            "l1_severity": {
+                "Critical": 0,
+                "High": 0,
+                "Medium": 0,
+                "Low": 0
+            },
+            "l1_time_ms": 0.11,
+            "l1_findings": []
+        }
+    ],
+    "summary": {
+        "total_scenarios": 15,
+        "vulnerable_files": 11,
+        "safe_trap_files": 4,
+        "file_level_metrics": {
+            "TP": 11,
+            "FP": 0,
+            "TN": 4,
+            "FN": 0,
+            "precision_pct": 100,
+            "recall_pct": 100,
+            "f1_pct": 100
+        },
+        "vuln_level_l1": {
+            "expected_total": 43,
+            "detected_total": 43,
+            "safe_fp_total": 0,
+            "expected_severity": {
+                "Critical": 15,
+                "High": 17,
+                "Medium": 8,
+                "Low": 3
+            },
+            "detected_severity": {
+                "Critical": 15,
+                "High": 17,
+                "Medium": 8,
+                "Low": 3
+            },
+            "total_time_ms": 5.97
+        },
+        "fix_verification": {
+            "total_fixed_files": 11,
+            "clean_files_l1": 9,
+            "vulns_before_l1": 43,
+            "residual_vulns_l1": 2,
+            "fix_success_rate_l1_pct": 95.35,
+            "residual_vulns_after_ai_verify": null,
+            "fix_success_rate_ai_verified_pct": null,
+            "syntax_checked": 8,
+            "syntax_passed": 8,
+            "syntax_pass_rate_pct": 100
+        },
+        "ai_l2_summary": null
+    }
+}

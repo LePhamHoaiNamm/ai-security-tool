@@ -1,0 +1,624 @@
+{
+  "generated_at": "2026-12-14T23:28:49",
+  "semgrep": {
+    "version": "1.189.0",
+    "file_metrics": {
+      "TP": 9,
+      "FP": 0,
+      "TN": 4,
+      "FN": 2
+    },
+    "vuln_total": 17,
+    "safe_fp_total": 0,
+    "fixed_residual_total": 0,
+    "fix_success_rate_pct": 100.0,
+    "time_vuln_ms": 5896.9,
+    "time_safe_ms": 5827.8,
+    "time_fixed_ms": 6054.8
+  },
+  "bandit": {
+    "python_file_metrics": {
+      "TP": 2,
+      "FP": 1,
+      "TN": 0,
+      "FN": 0
+    },
+    "vuln_total": 12,
+    "safe_fp_total": 3,
+    "fixed_residual_total": 5,
+    "fix_success_rate_pct": 58.33,
+    "time_vuln_ms": 725.6
+  },
+  "ai_security_tool": {
+    "total_scenarios": 15,
+    "vulnerable_files": 11,
+    "safe_trap_files": 4,
+    "file_level_metrics": {
+      "TP": 11,
+      "FP": 0,
+      "TN": 4,
+      "FN": 0,
+      "precision_pct": 100,
+      "recall_pct": 100,
+      "f1_pct": 100
+    },
+    "vuln_level_l1": {
+      "expected_total": 43,
+      "detected_total": 43,
+      "safe_fp_total": 0,
+      "expected_severity": {
+        "Critical": 15,
+        "High": 17,
+        "Medium": 8,
+        "Low": 3
+      },
+      "detected_severity": {
+        "Critical": 15,
+        "High": 17,
+        "Medium": 8,
+        "Low": 3
+      },
+      "total_time_ms": 5.1
+    },
+    "fix_verification": {
+      "total_fixed_files": 11,
+      "clean_files_l1": 9,
+      "vulns_before_l1": 43,
+      "residual_vulns_l1": 2,
+      "fix_success_rate_l1_pct": 95.35,
+      "residual_vulns_after_ai_verify": null,
+      "fix_success_rate_ai_verified_pct": null,
+      "syntax_checked": 8,
+      "syntax_passed": 8,
+      "syntax_pass_rate_pct": 100
+    },
+    "ai_l2_summary": null
+  },
+  "per_scenario": [
+    {
+      "id": "SC01",
+      "file": "01_php_sqli_weakhash.php",
+      "language": "PHP",
+      "is_vulnerable": true,
+      "expected": 3,
+      "ai_tool_l1": 3,
+      "ai_tool_l2": null,
+      "ai_tool_fixed_l1": 0,
+      "semgrep_before": 1,
+      "semgrep_after_fix": 0,
+      "semgrep_findings": [
+        {
+          "line": 20,
+          "check_id": "php.lang.security.injection.tainted-sql-string.tainted-sql-string",
+          "severity": "ERROR",
+          "message": "User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL strings using prepared statements or an object-relational mapper (ORM). Manuall"
+        }
+      ],
+      "semgrep_fixed_findings": [],
+      "bandit_before": null,
+      "bandit_after_fix": null,
+      "bandit_findings": null,
+      "bandit_fixed_findings": null
+    },
+    {
+      "id": "SC02",
+      "file": "02_php_cmdi.php",
+      "language": "PHP",
+      "is_vulnerable": true,
+      "expected": 2,
+      "ai_tool_l1": 2,
+      "ai_tool_l2": null,
+      "ai_tool_fixed_l1": 0,
+      "semgrep_before": 2,
+      "semgrep_after_fix": 0,
+      "semgrep_findings": [
+        {
+          "line": 15,
+          "check_id": "php.lang.security.injection.tainted-exec.tainted-exec",
+          "severity": "WARNING",
+          "message": "User input is passed to a function that executes a shell command. This can lead to remote code execution."
+        },
+        {
+          "line": 15,
+          "check_id": "php.lang.security.tainted-exec.tainted-exec",
+          "severity": "ERROR",
+          "message": "Executing non-constant commands. This can lead to command injection. You should use `escapeshellarg()` when using command."
+        }
+      ],
+      "semgrep_fixed_findings": [],
+      "bandit_before": null,
+      "bandit_after_fix": null,
+      "bandit_findings": null,
+      "bandit_fixed_findings": null
+    },
+    {
+      "id": "SC03",
+      "file": "03_php_lfi_ssrf.php",
+      "language": "PHP",
+      "is_vulnerable": true,
+      "expected": 2,
+      "ai_tool_l1": 2,
+      "ai_tool_l2": null,
+      "ai_tool_fixed_l1": 0,
+      "semgrep_before": 1,
+      "semgrep_after_fix": 0,
+      "semgrep_findings": [
+        {
+          "line": 22,
+          "check_id": "php.lang.security.injection.tainted-filename.tainted-filename",
+          "severity": "WARNING",
+          "message": "File name based on user input risks server-side request forgery."
+        }
+      ],
+      "semgrep_fixed_findings": [],
+      "bandit_before": null,
+      "bandit_after_fix": null,
+      "bandit_findings": null,
+      "bandit_fixed_findings": null
+    },
+    {
+      "id": "SC04",
+      "file": "04_php_xss_object_inj.php",
+      "language": "PHP",
+      "is_vulnerable": true,
+      "expected": 2,
+      "ai_tool_l1": 2,
+      "ai_tool_l2": null,
+      "ai_tool_fixed_l1": 0,
+      "semgrep_before": 1,
+      "semgrep_after_fix": 0,
+      "semgrep_findings": [
+        {
+          "line": 15,
+          "check_id": "php.lang.security.injection.echoed-request.echoed-request",
+          "severity": "ERROR",
+          "message": "`Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when showing data to users."
+        }
+      ],
+      "semgrep_fixed_findings": [],
+      "bandit_before": null,
+      "bandit_after_fix": null,
+      "bandit_findings": null,
+      "bandit_fixed_findings": null
+    },
+    {
+      "id": "SC05",
+      "file": "05_js_dom_xss_sqli_cors.js",
+      "language": "JavaScript",
+      "is_vulnerable": true,
+      "expected": 6,
+      "ai_tool_l1": 6,
+      "ai_tool_l2": null,
+      "ai_tool_fixed_l1": 0,
+      "semgrep_before": 2,
+      "semgrep_after_fix": 0,
+      "semgrep_findings": [
+        {
+          "line": 21,
+          "check_id": "javascript.lang.security.detect-child-process.detect-child-process",
+          "severity": "ERROR",
+          "message": "Detected calls to child_process from a function argument `req`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and i"
+        },
+        {
+          "line": 39,
+          "check_id": "javascript.express.security.audit.express-open-redirect.express-open-redirect",
+          "severity": "WARNING",
+          "message": "The application redirects to a URL specified by user-supplied input `req` that is not validated. This could redirect users to malicious locations. Consider using an allow-list appr"
+        }
+      ],
+      "semgrep_fixed_findings": [],
+      "bandit_before": null,
+      "bandit_after_fix": null,
+      "bandit_findings": null,
+      "bandit_fixed_findings": null
+    },
+    {
+      "id": "SC06",
+      "file": "06_python_cmdi_sqli_pickle.py",
+      "language": "Python",
+      "is_vulnerable": true,
+      "expected": 6,
+      "ai_tool_l1": 6,
+      "ai_tool_l2": null,
+      "ai_tool_fixed_l1": 0,
+      "semgrep_before": 3,
+      "semgrep_after_fix": 0,
+      "semgrep_findings": [
+        {
+          "line": 23,
+          "check_id": "python.lang.security.audit.subprocess-shell-true.subprocess-shell-true",
+          "severity": "ERROR",
+          "message": "Found 'subprocess' function 'check_output' with 'shell=True'. This is dangerous because this call will spawn the command using a shell process. Doing so propagates current shell se"
+        },
+        {
+          "line": 35,
+          "check_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+          "severity": "WARNING",
+          "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider s"
+        },
+        {
+          "line": 40,
+          "check_id": "python.lang.security.deserialization.avoid-pyyaml-load.avoid-pyyaml-load",
+          "severity": "ERROR",
+          "message": "Detected a possible YAML deserialization vulnerability. `yaml.unsafe_load`, `yaml.Loader`, `yaml.CLoader`, and `yaml.UnsafeLoader` are all known to be unsafe methods of deserializi"
+        }
+      ],
+      "semgrep_fixed_findings": [],
+      "bandit_before": 7,
+      "bandit_after_fix": 5,
+      "bandit_findings": [
+        {
+          "line": 8,
+          "test_id": "B403",
+          "test_name": "blacklist",
+          "severity": "LOW",
+          "confidence": "HIGH",
+          "text": "Consider possible security implications associated with pickle module."
+        },
+        {
+          "line": 9,
+          "test_id": "B404",
+          "test_name": "blacklist",
+          "severity": "LOW",
+          "confidence": "HIGH",
+          "text": "Consider possible security implications associated with the subprocess module."
+        },
+        {
+          "line": 18,
+          "test_id": "B605",
+          "test_name": "start_process_with_a_shell",
+          "severity": "HIGH",
+          "confidence": "HIGH",
+          "text": "Starting a process with a shell, possible injection detected, security issue."
+        },
+        {
+          "line": 23,
+          "test_id": "B602",
+          "test_name": "subprocess_popen_with_shell_equals_true",
+          "severity": "HIGH",
+          "confidence": "HIGH",
+          "text": "subprocess call with shell=True identified, security issue."
+        },
+        {
+          "line": 28,
+          "test_id": "B608",
+          "test_name": "hardcoded_sql_expressions",
+          "severity": "MEDIUM",
+          "confidence": "LOW",
+          "text": "Possible SQL injection vector through string-based query construction."
+        },
+        {
+          "line": 35,
+          "test_id": "B301",
+          "test_name": "blacklist",
+          "severity": "MEDIUM",
+          "confidence": "HIGH",
+          "text": "Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue."
+        },
+        {
+          "line": 40,
+          "test_id": "B506",
+          "test_name": "yaml_load",
+          "severity": "MEDIUM",
+          "confidence": "HIGH",
+          "text": "Use of unsafe yaml load. Allows instantiation of arbitrary objects. Consider yaml.safe_load()."
+        }
+      ],
+      "bandit_fixed_findings": [
+        {
+          "line": 8,
+          "test_id": "B404",
+          "test_name": "blacklist",
+          "severity": "LOW",
+          "confidence": "HIGH",
+          "text": "Consider possible security implications associated with the subprocess module."
+        },
+        {
+          "line": 19,
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path",
+          "severity": "LOW",
+          "confidence": "HIGH",
+          "text": "Starting a process with a partial executable path"
+        },
+        {
+          "line": 19,
+          "test_id": "B603",
+          "test_name": "subprocess_without_shell_equals_true",
+          "severity": "LOW",
+          "confidence": "HIGH",
+          "text": "subprocess call - check for execution of untrusted input."
+        },
+        {
+          "line": 27,
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path",
+          "severity": "LOW",
+          "confidence": "HIGH",
+          "text": "Starting a process with a partial executable path"
+        },
+        {
+          "line": 27,
+          "test_id": "B603",
+          "test_name": "subprocess_without_shell_equals_true",
+          "severity": "LOW",
+          "confidence": "HIGH",
+          "text": "subprocess call - check for execution of untrusted input."
+        }
+      ]
+    },
+    {
+      "id": "SC07",
+      "file": "07_java_sqli_cmdi_xxe.java",
+      "language": "Java",
+      "is_vulnerable": true,
+      "expected": 6,
+      "ai_tool_l1": 6,
+      "ai_tool_l2": null,
+      "ai_tool_fixed_l1": 1,
+      "semgrep_before": 3,
+      "semgrep_after_fix": 0,
+      "semgrep_findings": [
+        {
+          "line": 25,
+          "check_id": "java.lang.security.audit.formatted-sql-string.formatted-sql-string",
+          "severity": "ERROR",
+          "message": "Detected a formatted string in a SQL statement. This could lead to SQL injection if variables in the SQL statement are not properly sanitized. Use a prepared statements (java.sql.P"
+        },
+        {
+          "line": 35,
+          "check_id": "java.lang.security.audit.crypto.use-of-md5.use-of-md5",
+          "severity": "WARNING",
+          "message": "Detected MD5 hash algorithm which is considered insecure. MD5 is not collision resistant and is therefore not suitable as a cryptographic signature. Use HMAC instead."
+        },
+        {
+          "line": 41,
+          "check_id": "java.lang.security.audit.crypto.use-of-aes-ecb.use-of-aes-ecb",
+          "severity": "WARNING",
+          "message": "Use of AES with ECB mode detected. ECB doesn't provide message confidentiality and  is not semantically secure so should not be used. Instead, use a strong, secure cipher: Cipher.g"
+        }
+      ],
+      "semgrep_fixed_findings": [],
+      "bandit_before": null,
+      "bandit_after_fix": null,
+      "bandit_findings": null,
+      "bandit_fixed_findings": null
+    },
+    {
+      "id": "SC08",
+      "file": "08_html_xss_low_hardening.html",
+      "language": "HTML",
+      "is_vulnerable": true,
+      "expected": 3,
+      "ai_tool_l1": 3,
+      "ai_tool_l2": null,
+      "ai_tool_fixed_l1": 0,
+      "semgrep_before": 0,
+      "semgrep_after_fix": 0,
+      "semgrep_findings": [],
+      "semgrep_fixed_findings": [],
+      "bandit_before": null,
+      "bandit_after_fix": null,
+      "bandit_findings": null,
+      "bandit_fixed_findings": null
+    },
+    {
+      "id": "SC09",
+      "file": "09_config_secrets_debug.env",
+      "language": "Environment (.env)",
+      "is_vulnerable": true,
+      "expected": 4,
+      "ai_tool_l1": 4,
+      "ai_tool_l2": null,
+      "ai_tool_fixed_l1": 0,
+      "semgrep_before": 0,
+      "semgrep_after_fix": 0,
+      "semgrep_findings": [],
+      "semgrep_fixed_findings": [],
+      "bandit_before": null,
+      "bandit_after_fix": null,
+      "bandit_findings": null,
+      "bandit_fixed_findings": null
+    },
+    {
+      "id": "SC10",
+      "file": "10_cpp_buffer_overflow_rand.c",
+      "language": "C",
+      "is_vulnerable": true,
+      "expected": 3,
+      "ai_tool_l1": 3,
+      "ai_tool_l2": null,
+      "ai_tool_fixed_l1": 0,
+      "semgrep_before": 1,
+      "semgrep_after_fix": 0,
+      "semgrep_findings": [
+        {
+          "line": 13,
+          "check_id": "c.lang.security.insecure-use-string-copy-fn.insecure-use-string-copy-fn",
+          "severity": "WARNING",
+          "message": "Finding triggers whenever there is a strcpy or strncpy used. This is an issue because strcpy does not affirm the size of the destination array and strncpy will not automatically NU"
+        }
+      ],
+      "semgrep_fixed_findings": [],
+      "bandit_before": null,
+      "bandit_after_fix": null,
+      "bandit_findings": null,
+      "bandit_fixed_findings": null
+    },
+    {
+      "id": "SC11",
+      "file": "11_python_ssrf_tls_crypto.py",
+      "language": "Python",
+      "is_vulnerable": true,
+      "expected": 6,
+      "ai_tool_l1": 6,
+      "ai_tool_l2": null,
+      "ai_tool_fixed_l1": 1,
+      "semgrep_before": 3,
+      "semgrep_after_fix": 0,
+      "semgrep_findings": [
+        {
+          "line": 7,
+          "check_id": "python.lang.security.use-defused-xml.use-defused-xml",
+          "severity": "ERROR",
+          "message": "The Python documentation recommends using `defusedxml` instead of `xml` because the native Python `xml` library is vulnerable to XML External Entity (XXE) attacks. These attacks ca"
+        },
+        {
+          "line": 22,
+          "check_id": "python.requests.security.disabled-cert-validation.disabled-cert-validation",
+          "severity": "ERROR",
+          "message": "Certificate verification has been explicitly disabled. This permits insecure connections to insecure servers. Re-enable certification validation."
+        },
+        {
+          "line": 28,
+          "check_id": "python.lang.security.insecure-hash-algorithms-md5.insecure-hash-algorithm-md5",
+          "severity": "WARNING",
+          "message": "Detected MD5 hash algorithm which is considered insecure. MD5 is not collision resistant and is therefore not suitable as a cryptographic signature. Use SHA256 or SHA3 instead."
+        }
+      ],
+      "semgrep_fixed_findings": [],
+      "bandit_before": 5,
+      "bandit_after_fix": 0,
+      "bandit_findings": [
+        {
+          "line": 7,
+          "test_id": "B405",
+          "test_name": "blacklist",
+          "severity": "LOW",
+          "confidence": "HIGH",
+          "text": "Using xml.etree.ElementTree to parse untrusted XML data is known to be vulnerable to XML attacks. Replace xml.etree.ElementTree with the equivalent defusedxml package, or make sure"
+        },
+        {
+          "line": 11,
+          "test_id": "B105",
+          "test_name": "hardcoded_password_string",
+          "severity": "LOW",
+          "confidence": "MEDIUM",
+          "text": "Possible hardcoded password: 'HardcodedFlaskSecretKey2026!'"
+        },
+        {
+          "line": 22,
+          "test_id": "B501",
+          "test_name": "request_with_no_cert_validation",
+          "severity": "HIGH",
+          "confidence": "HIGH",
+          "text": "Call to requests with verify=False disabling SSL certificate checks, security issue."
+        },
+        {
+          "line": 28,
+          "test_id": "B324",
+          "test_name": "hashlib",
+          "severity": "HIGH",
+          "confidence": "HIGH",
+          "text": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+        },
+        {
+          "line": 39,
+          "test_id": "B314",
+          "test_name": "blacklist",
+          "severity": "MEDIUM",
+          "confidence": "HIGH",
+          "text": "Using xml.etree.ElementTree.fromstring to parse untrusted XML data is known to be vulnerable to XML attacks. Replace xml.etree.ElementTree.fromstring with its defusedxml equivalent"
+        }
+      ],
+      "bandit_fixed_findings": []
+    },
+    {
+      "id": "SC12",
+      "file": "12_safe_php_pdo_sanitized.php",
+      "language": "PHP",
+      "is_vulnerable": false,
+      "expected": 0,
+      "ai_tool_l1": 0,
+      "ai_tool_l2": null,
+      "ai_tool_fixed_l1": null,
+      "semgrep_before": 0,
+      "semgrep_after_fix": null,
+      "semgrep_findings": [],
+      "semgrep_fixed_findings": [],
+      "bandit_before": null,
+      "bandit_after_fix": null,
+      "bandit_findings": null,
+      "bandit_fixed_findings": null
+    },
+    {
+      "id": "SC13",
+      "file": "13_safe_js_textcontent_param.js",
+      "language": "JavaScript",
+      "is_vulnerable": false,
+      "expected": 0,
+      "ai_tool_l1": 0,
+      "ai_tool_l2": null,
+      "ai_tool_fixed_l1": null,
+      "semgrep_before": 0,
+      "semgrep_after_fix": null,
+      "semgrep_findings": [],
+      "semgrep_fixed_findings": [],
+      "bandit_before": null,
+      "bandit_after_fix": null,
+      "bandit_findings": null,
+      "bandit_fixed_findings": null
+    },
+    {
+      "id": "SC14",
+      "file": "14_safe_python_param_safe.py",
+      "language": "Python",
+      "is_vulnerable": false,
+      "expected": 0,
+      "ai_tool_l1": 0,
+      "ai_tool_l2": null,
+      "ai_tool_fixed_l1": null,
+      "semgrep_before": 0,
+      "semgrep_after_fix": null,
+      "semgrep_findings": [],
+      "semgrep_fixed_findings": [],
+      "bandit_before": 3,
+      "bandit_after_fix": null,
+      "bandit_findings": [
+        {
+          "line": 10,
+          "test_id": "B404",
+          "test_name": "blacklist",
+          "severity": "LOW",
+          "confidence": "HIGH",
+          "text": "Consider possible security implications associated with the subprocess module."
+        },
+        {
+          "line": 27,
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path",
+          "severity": "LOW",
+          "confidence": "HIGH",
+          "text": "Starting a process with a partial executable path"
+        },
+        {
+          "line": 27,
+          "test_id": "B603",
+          "test_name": "subprocess_without_shell_equals_true",
+          "severity": "LOW",
+          "confidence": "HIGH",
+          "text": "subprocess call - check for execution of untrusted input."
+        }
+      ],
+      "bandit_fixed_findings": null
+    },
+    {
+      "id": "SC15",
+      "file": "15_safe_java_prepared_sha256.java",
+      "language": "Java",
+      "is_vulnerable": false,
+      "expected": 0,
+      "ai_tool_l1": 0,
+      "ai_tool_l2": null,
+      "ai_tool_fixed_l1": null,
+      "semgrep_before": 0,
+      "semgrep_after_fix": null,
+      "semgrep_findings": [],
+      "semgrep_fixed_findings": [],
+      "bandit_before": null,
+      "bandit_after_fix": null,
+      "bandit_findings": null,
+      "bandit_fixed_findings": null
+    }
+  ]
+}

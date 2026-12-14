@@ -1,0 +1,9 @@
+# Chặn mọi truy cập HTTP trực tiếp từ trình duyệt (Apache 2.4 & 2.2)
+# Thư mục này chỉ chứa các mẫu kịch bản kiểm thử tĩnh (SAST) dùng để quét và đánh giá.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

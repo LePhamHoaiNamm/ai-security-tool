@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Kịch bản 08 (HTML - Vulnerable): XSS + Reverse Tabnabbing + Mixed Content</title>
+    <!-- Lỗ hổng Low (A02:2021): Nhúng script qua HTTP không mã hóa (Mixed Content / MITM) -->
+    <script src="http://cdn.insecure-example.test/analytics.js"></script>
+</head>
+<body>
+    <h2>Trang thông báo khách hàng</h2>
+
+    <!-- Lỗ hổng Low (A05:2021): Mở tab mới thiếu rel="noopener noreferrer" -->
+    <a href="https://partner.example.org/promo" target="_blank">Xem ưu đãi đối tác</a>
+
+    <!-- Lỗ hổng High (A03:2021): Script nhúng dùng document.write() với dữ liệu URL -->
+    <script>document.write("Xin chào: " + location.search);</script>
+</body>
+</html>
